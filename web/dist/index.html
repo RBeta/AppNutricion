@@ -43,6 +43,16 @@
     .hint { margin:12px 2px 0; color:var(--muted); font-size:13px; line-height:1.4; }
     .install { display:none; width:100%; min-height:45px; margin-top:14px; border:0; border-radius:11px; background:var(--lime); color:#263000; font-weight:700; }
     .app-version { margin:20px 0 0; color:var(--muted); font-size:12px; text-align:center; }
+    .daily-boost { margin:0 0 16px; padding:12px 14px; border:1px solid #dce5c1; border-radius:14px; background:#eef3df; }
+    .boost-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--green); }
+    .boost-heading span { font-size:.875rem; font-weight:700; }
+    .boost-heading strong { font-size:1.25rem; font-variant-numeric:tabular-nums; }
+    .daily-boost progress { display:block; width:100%; height:5px; margin:8px 0; border:0; border-radius:99px; overflow:hidden; appearance:none; background:#dce5c1; color:var(--green); accent-color:var(--green); }
+    .daily-boost progress::-webkit-progress-bar { background:#dce5c1; border-radius:99px; }
+    .daily-boost progress::-webkit-progress-value { background:var(--green); border-radius:99px; }
+    .daily-boost progress::-moz-progress-bar { background:var(--green); border-radius:99px; }
+    .boost-message { margin:0; font-size:.875rem; line-height:1.4; color:var(--green); }
+    .boost-detail { display:flex; flex-wrap:wrap; column-gap:8px; row-gap:2px; margin:4px 0 0; font-size:.75rem; line-height:1.4; color:var(--muted); }
     @media (max-width:390px) { h1 { font-size:25px; } .entry { gap:9px; padding:9px; } .code { min-width:49px; font-size:11px; } .entry-copy strong { font-size:15px; } }
   </style>
 </head>
@@ -78,7 +88,7 @@
       <p class="hint">Puedes cambiar de fecha para consultar o iniciar otro día. Las marcas no se envían a ningún servidor.</p>
     </section>
     <button class="install" id="install-button" type="button">Agregar a pantalla de inicio</button>
-    <footer class="app-version">AppNutricion · versión 17</footer>
+    <footer class="app-version">AppNutricion · versión 18</footer>
   </main>
 
   <script>
@@ -89,10 +99,10 @@
         groups: [
           ['FR', 'Frutas', ['1', '', '', '', '1']],
           ['VD', 'Verduras', ['', '1', '1', '1', '1']],
-          ['CSG', 'Cereales sin grasa', ['', '2', '2', '2', '1']],
-          ['AOA BG', 'AOA bajos en grasa', ['', '2', '5', '5', '']],
+          ['CSG', 'Cereales sin grasa', ['', '2', '2', '2', '']],
+          ['AOA BG', 'AOA bajos en grasa', ['', '2', '5', '5', '3']],
           ['AOA AG', 'AOA altos en grasa', ['', '2', '', '', '']],
-          ['GR', 'Grasas', ['', '1', '2', '1', '']],
+          ['GR', 'Grasas', ['', '2', '2', '2', '']],
           ['GCP', 'Grasas con proteína', ['1', '', '', '', '1']]
         ]
       },
@@ -102,11 +112,11 @@
         groups: [
           ['FR', 'Frutas', ['', '1', '', '1', '']],
           ['VD', 'Verduras', ['1', '', '1', '', '1']],
-          ['CSG', 'Cereales sin grasa', ['2', '1', '2', '1', '2']],
-          ['AOA BG', 'AOA bajos en grasa', ['', '', '3', '', '3']],
+          ['CSG', 'Cereales sin grasa', ['2', '', '2', '', '2']],
+          ['AOA BG', 'AOA bajos en grasa', ['2', '', '4', '', '4']],
           ['AOA AG', 'AOA altos en grasa', ['2', '', '', '', '']],
-          ['LBG', 'Lácteos bajos en grasa', ['0.5', '', '', '1', '']],
-          ['GR', 'Grasas', ['2', '', '2', '', '2']],
+          ['LBG', 'Lácteos bajos en grasa', ['', '', '', '1', '']],
+          ['GR', 'Grasas', ['1', '', '1', '', '']],
           ['GCP', 'Grasas con proteína', ['', '1', '', '1', '']]
         ]
       }
@@ -232,6 +242,6 @@
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
     render();
   </script>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>
