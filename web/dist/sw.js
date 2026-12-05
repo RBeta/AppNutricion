@@ -1,5 +1,5 @@
-const cacheName = 'registro-consumo-v18';
-const files = ['./', './index.html', './app.js?v=18', './manifest.webmanifest', './icon.svg'];
+const cacheName = 'registro-consumo-v19';
+const files = ['./', './index.html', './app.js?v=19', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)).then(() => self.skipWaiting()));

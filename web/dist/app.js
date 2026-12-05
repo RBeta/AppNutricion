@@ -21,7 +21,7 @@
     GCP: [['Almendras', '10 piezas'], ['Avellana', '9 piezas'], ['Silk almendra o coco con proteína', '240 ml'], ['Cacahuates', '14 piezas'], ['Crema de cacahuate natural', '2 cditas / 10 g'], ['Crema de almendras', '13 g'], ['Harina de almendras', '11 g'], ['Jamón serrano', '15 g'], ['Mazapán sin azúcar', '1 pieza / 25 g'], ['Nuez en mitades', '7 piezas'], ['Nueces picadas', '12 g'], ['Pepperoni', '4 rebanadas'], ['Pistaches', '13 g'], ['Salsa pesto', '4 cditas / 24 g'], ['Semilla de calabaza', '15 g'], ['Semilla de girasol o chía', '¼ cda'], ['Semilla de sésamo, linaza o hemp', '11 g'], ['Tocino vegetariano', '20 g']]
   };
 
-  document.body.innerHTML = `<main><section class="daily-boost" aria-labelledby="progress-label"><div class="boost-heading"><span id="progress-label">Tu impulso diario</span><strong id="progress-score" aria-live="polite" aria-atomic="true">10%</strong></div><progress id="daily-progress" max="100" value="10" aria-labelledby="progress-label" title="Tu impulso suma 10 puntos de ánimo y hasta 90 según las porciones de tu plan."></progress><p class="boost-message" id="progress-message"></p><p class="boost-detail"><span id="progress-real"></span><span>Impulso: 10 puntos de ánimo + tu avance.</span></p></section><header><div class="app-header"><div><h1>Registro de consumo</h1><p>Elige lo que comiste y marca cada porción. Se guarda sólo en este teléfono y por fecha.</p></div><button class="exit-app" id="exit-app" type="button">Salir</button></div></header><section class="card"><p class="eyebrow">Plan actual</p><select id="plan-select" aria-label="Cambiar plan"></select></section><section class="card"><p class="eyebrow">Día</p><div class="date-row"><input id="date-input" type="date" aria-label="Selecciona el día"><button class="outline-button" id="reset-button" type="button">Reiniciar</button></div></section><section class="card"><p class="eyebrow">Pendiente</p><div class="meal-tabs" id="meal-tabs"></div></section><section class="card"><div class="summary"><strong id="summary-count"></strong><span>porciones consumidas en este día</span></div><div id="meal-content"></div></section><button class="install" id="install-button" type="button">Agregar a pantalla de inicio</button><footer class="app-version">AppNutricion · versión 18</footer></main><section class="sheet" id="sheet" hidden aria-modal="true" role="dialog"><div class="sheet-panel"><div class="sheet-header"><div><h3 id="sheet-title"></h3><p id="sheet-subtitle"></p></div><button class="close-button" id="close-sheet" type="button" aria-label="Cerrar">×</button></div><div class="sheet-content" id="sheet-content"></div></div></section>`;
+  document.body.innerHTML = `<main><section class="weekly-progress-card" aria-labelledby="progress-label"><div class="boost-heading"><span id="progress-label">Tu semana completada</span><strong id="progress-score" aria-live="polite" aria-atomic="true">0%</strong></div><progress id="weekly-progress" max="100" value="0" aria-labelledby="progress-label" title="Porciones registradas respecto al plan completo de lunes a domingo."></progress><p class="boost-message" id="progress-message"></p><p class="boost-detail"><span id="progress-real"></span><span id="progress-range"></span></p></section><header><div class="app-header"><div><h1>Registro de consumo</h1><p>Elige lo que comiste y marca cada porción. Se guarda sólo en este teléfono y por fecha.</p></div><button class="exit-app" id="exit-app" type="button">Salir</button></div></header><section class="card"><p class="eyebrow">Plan actual</p><select id="plan-select" aria-label="Cambiar plan"></select></section><section class="card"><p class="eyebrow">Día</p><div class="date-row"><input id="date-input" type="date" aria-label="Selecciona el día"><button class="outline-button" id="reset-button" type="button">Reiniciar</button></div></section><section class="card"><p class="eyebrow">Pendiente</p><div class="meal-tabs" id="meal-tabs"></div></section><section class="card"><div class="summary"><strong id="summary-count"></strong><span>porciones consumidas en este día</span></div><div id="meal-content"></div></section><button class="install" id="install-button" type="button">Agregar a pantalla de inicio</button><footer class="app-version">AppNutricion · versión 19</footer></main><section class="sheet" id="sheet" hidden aria-modal="true" role="dialog"><div class="sheet-panel"><div class="sheet-header"><div><h3 id="sheet-title"></h3><p id="sheet-subtitle"></p></div><button class="close-button" id="close-sheet" type="button" aria-label="Cerrar">×</button></div><div class="sheet-content" id="sheet-content"></div></div></section>`;
   document.head.insertAdjacentHTML('beforeend', `<style>.group-card{padding:13px;border:1px solid var(--line);border-radius:14px;background:#fafbf5}.group-card.added-group{border-style:dashed;border-color:#a5b96d;background:#f4f8e8}.group-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.group-name{display:flex;align-items:center;gap:8px;min-width:0}.group-name strong{font-size:16px}.group-name small{display:block;margin-top:2px;color:var(--muted);font-size:12px}.option-button{min-height:36px;border:1px solid #a5b96d;border-radius:9px;padding:0 10px;color:var(--green);background:#fff;font-weight:700;font-size:13px}.portion-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.portion-slot{position:relative;display:flex;align-items:center;justify-content:center;width:58px;min-height:58px;padding:5px;border:2px solid #b7c28c;border-radius:12px;background:#fff;color:var(--green);font-weight:700;text-align:center;line-height:1.1}.portion-slot.checked{border-color:var(--green);background:var(--green);color:#fff}.slot-number{font-size:18px}.slot-food{display:block;overflow:hidden;max-width:44px;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.slot-amount{position:absolute;right:3px;bottom:3px;font-size:10px;opacity:.85}.group-note{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.35}.extra-button,.complete-button{width:100%;min-height:48px;margin-top:12px;border-radius:12px;font-weight:700}.extra-button{border:1px solid #a5b96d;background:#fff;color:var(--green)}.complete-button{border:0;background:var(--green);color:#fff}.empty{padding:22px 8px 5px;color:var(--muted);text-align:center;line-height:1.45}.sheet{position:fixed;z-index:10;inset:0;display:flex;align-items:flex-end;background:rgba(20,29,12,.45)}.sheet[hidden]{display:none}.sheet-panel{width:min(680px,100%);max-height:88vh;margin:0 auto;overflow:auto;border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -10px 30px rgba(0,0,0,.2)}.sheet-header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:14px;padding:16px;border-bottom:1px solid var(--line);background:#fff}.sheet-header h3{margin:0;color:var(--green);font-size:20px}.sheet-header p{margin:4px 0 0;color:var(--muted);font-size:13px}.close-button{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font-size:21px}.sheet-content{padding:14px 16px 28px}.sheet-section-title{margin:17px 0 8px;color:var(--green);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.food-list,.group-picker{display:grid;gap:8px}.food-row,.picker-row{display:flex;align-items:center;gap:10px;min-height:57px;padding:9px;border:1px solid var(--line);border-radius:12px;background:#fafbf6}.food-copy,.picker-copy{min-width:0;flex:1}.food-copy strong,.picker-copy strong{display:block;font-size:15px}.food-copy small,.picker-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px}.favorite{width:38px;height:38px;border:0;border-radius:10px;background:#fff8cb;color:#7b6800;font-size:21px}.add-food{min-height:38px;border:0;border-radius:9px;padding:0 11px;background:var(--green);color:#fff;font-size:13px;font-weight:700}.picker-row{width:100%;text-align:left}.picker-row .code{min-width:52px}@media(max-width:390px){.group-name strong{font-size:15px}.option-button{padding:0 8px;font-size:12px}.portion-slot{width:54px;min-height:54px}}</style>`);
 
   document.head.insertAdjacentHTML('beforeend', '<style>.app-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.app-header p{max-width:430px}.exit-app{flex:0 0 auto;min-height:38px;border:1px solid #a5b96d;border-radius:9px;padding:0 12px;background:#fff;color:var(--green);font-weight:700}#plan-select{width:100%;height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;background:#fcfdf9;color:var(--ink);font-weight:700}.portion-row{display:flex;align-items:center;gap:10px}.portion-row .portion-grid{flex:1}.plus-slot{flex:0 0 auto;border-style:dashed;background:#f4f8e8}.undo-button{width:100%;min-height:42px;margin:0 0 12px;border:1px solid #a5b96d;border-radius:11px;background:#fff;color:var(--green);font-weight:700}.review-button{border-color:#d4b662;color:#665400;background:#fffdf4}.meal-summary{display:grid;gap:8px}.meal-summary-row{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#fafbf6;line-height:1.4}.meal-summary-row strong{color:var(--green)}.meal-summary-row span{color:var(--muted)}</style>');
@@ -32,9 +32,9 @@
   function localDate() { const today = new Date(), offset = today.getTimezoneOffset() * 60000; return new Date(today.getTime() - offset).toISOString().slice(0, 10); }
   function planForDate(person, date) { return (date < planEffectiveDate ? previousPlans : plans)[person]; }
   function activePlan() { return planForDate(state.person, state.date); }
-  function dayKey() { return `registro-consumo:v2:${state.person}:${state.date}`; }
+  function dayKey(person = state.person, date = state.date) { return `registro-consumo:v2:${person}:${date}`; }
   function favoriteKey() { return `registro-consumo:favoritos:v1:${state.person}`; }
-  function readDay() { try { return JSON.parse(localStorage.getItem(dayKey())) || { meals: {} }; } catch { return { meals: {} }; } }
+  function readDay(person = state.person, date = state.date) { try { return JSON.parse(localStorage.getItem(dayKey(person, date))) || { meals: {} }; } catch { return { meals: {} }; } }
   function saveDay(day) { localStorage.setItem(dayKey(), JSON.stringify(day)); }
   function favorites() { try { return new Set(JSON.parse(localStorage.getItem(favoriteKey())) || []); } catch { return new Set(); } }
   function saveFavorites(list) { localStorage.setItem(favoriteKey(), JSON.stringify([...list])); }
@@ -67,7 +67,7 @@
   function closeSheet() { sheet.hidden = true; state.pickerCode = null; state.pickerMode = null; }
   function openGroups() { state.pickerMode = 'groups'; state.pickerCode = null; sheet.hidden = false; renderSheet(); }
   function addGroup(code) { const day = readDay(); day.meals[state.mealIndex] ||= { groups: {} }; day.meals[state.mealIndex].groups ||= {}; day.meals[state.mealIndex].groups[code] ||= { items: [] }; day.meals[state.mealIndex].groups[code].added = true; saveDay(day); closeSheet(); render(); }
-  function toggleFavorite(code, name) { const list = favorites(), key = `${code}|${name}`; list.has(key) ? list.delete(key) : list.add(key); saveFavorites(list); renderSheet(); }
+  function toggleFavorite(code, name) { const list = favorites(), key = `${code}|${name}`; list.has(key) ? list.delete(key) : list.add(key); saveFavorites(list); renderFoodResults($('#food-results'), code); }
   function complete() { const day = readDay(); day.meals[state.mealIndex] ||= { groups: {} }; day.meals[state.mealIndex].completed = true; saveDay(day); const next = activePlan().meals.findIndex((meal, index) => !completed(index)); state.mealIndex = next === -1 ? 0 : next; render(); }
   function previousCompletedIndex() { const hasPending = activePlan().meals.some((meal, index) => !completed(index)); let index = hasPending ? state.mealIndex - 1 : activePlan().meals.length - 1; for (; index >= 0; index -= 1) if (completed(index)) return index; return -1; }
   function reopenPrevious() { const index = previousCompletedIndex(); if (index < 0) return; const day = readDay(); day.meals[index].completed = false; saveDay(day); state.mealIndex = index; render(); }
@@ -88,21 +88,45 @@
     const complete = target > 0 && covered >= target;
     return {
       covered, target,
-      compliance: complete ? 100 : Math.min(99, Math.round(ratio * 100)),
-      motivation: complete ? 100 : Math.min(99, Math.round(10 + ratio * 90))
+      compliance: complete ? 100 : Math.min(99, Math.round(ratio * 100))
     };
   }
+  function weekDates(date) {
+    // Date-only arithmetic in UTC keeps calendar weeks stable across DST changes.
+    const monday = new Date(`${date}T12:00:00Z`);
+    monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+    return Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(monday);
+      day.setUTCDate(monday.getUTCDate() + index);
+      return day.toISOString().slice(0, 10);
+    });
+  }
+  function weeklyProgress(person, date, loadDay) {
+    const dates = weekDates(date);
+    const totals = dates.reduce((all, day) => {
+      const progress = dailyProgress(planForDate(person, day), loadDay(person, day));
+      all.covered += progress.covered;
+      all.target += progress.target;
+      return all;
+    }, { covered: 0, target: 0 });
+    const ratio = totals.target > 0 ? Math.min(1, totals.covered / totals.target) : 0;
+    const complete = totals.target > 0 && totals.covered >= totals.target;
+    return { ...totals, dates, compliance: complete ? 100 : Math.min(99.9, Math.round(ratio * 1000) / 10) };
+  }
   function renderProgress() {
-    const progress = dailyProgress(activePlan(), readDay());
-    $('#progress-label').textContent = `Impulso de ${activePlan().label}`;
-    $('#progress-score').textContent = `${progress.motivation}%`;
-    $('#daily-progress').value = progress.motivation;
-    $('#daily-progress').setAttribute('aria-valuetext', `${progress.motivation}% de impulso; ${progress.compliance}% de cumplimiento del plan`);
-    $('#progress-real').textContent = `Cumplimiento del plan: ${progress.compliance}%`;
-    $('#progress-message').textContent = progress.compliance === 100 ? '¡Meta del día alcanzada!' :
+    const progress = weeklyProgress(state.person, state.date, readDay);
+    const percentage = progress.compliance.toLocaleString('es-MX', { maximumFractionDigits: 1 });
+    const shortDate = date => new Date(`${date}T12:00:00Z`).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+    $('#progress-label').textContent = `Semana de ${activePlan().label}`;
+    $('#progress-score').textContent = `${percentage}%`;
+    $('#weekly-progress').value = progress.compliance;
+    $('#weekly-progress').setAttribute('aria-valuetext', `${percentage}% de la semana completado`);
+    $('#progress-range').textContent = `${shortDate(progress.dates[0])} – ${shortDate(progress.dates[6])} · lun–dom`;
+    $('#progress-real').textContent = `${progress.covered} de ${progress.target} porciones de la semana`;
+    $('#progress-message').textContent = progress.compliance === 100 ? '¡Meta de la semana alcanzada!' :
       progress.compliance >= 75 ? '¡Ya estás muy cerca!' :
-      progress.compliance >= 50 ? '¡Más de la mitad, sigue así!' :
-      progress.covered > 0 ? 'Cada porción cuenta. ¡Sigue sumando!' : 'Un paso a la vez. ¡Tú puedes!';
+      progress.compliance >= 50 ? '¡Ya llevas la mitad o más, sigue así!' :
+      progress.covered > 0 ? 'Cada porción suma para tu semana.' : 'Una nueva semana para sumar, paso a paso.';
   }
   function render() {
     renderProgress();
@@ -119,9 +143,26 @@
     if (sheet.hidden) return; sheetContent.replaceChildren();
     if (state.pickerMode === 'summary') { sheetTitle.textContent = 'Lo que has consumido'; sheetSubtitle.textContent = 'Referencia rápida por comida.'; const list = document.createElement('div'); list.className = 'meal-summary'; activePlan().meals.forEach((meal, mealIndex) => { const row = document.createElement('div'); row.className = 'meal-summary-row'; const consumed = activePlan().groups.map(([code, name]) => ({ code, name, amount: sum(records(mealIndex, code)) })).filter(({ amount }) => amount); const title = document.createElement('strong'); title.textContent = `${meal}${completed(mealIndex) ? ' ✓' : ''}`; row.appendChild(title); const detail = document.createElement('span'); detail.textContent = consumed.length ? ` · ${consumed.map(({ name, amount }) => `${name.replace(' sin grasa', '').replace(' bajos grasa', '').replace(' altos grasa', '')} ${amount}`).join(' · ')}` : ' · Sin porciones registradas'; row.appendChild(detail); list.appendChild(row); }); sheetContent.appendChild(list); return; }
     if (state.pickerMode === 'groups') { sheetTitle.textContent = 'Agregar otro grupo'; sheetSubtitle.textContent = 'Grupos autorizados que aún no aparecen en esta comida.'; const list = document.createElement('div'); list.className = 'group-picker'; additionalGroups().forEach(([code, name]) => { const available = capacity(state.mealIndex, code); const button = document.createElement('button'); button.type = 'button'; button.className = 'picker-row'; button.innerHTML = `<span class="code">${code}</span><span class="picker-copy"><strong>${name}</strong><small>Disponible hoy: ${fmt(available)}</small></span><span>＋</span>`; button.onclick = () => addGroup(code); list.appendChild(button); }); if (!list.children.length) list.innerHTML = '<p class="empty">No quedan otros grupos autorizados para agregar en esta comida.</p>'; sheetContent.appendChild(list); return; }
-    const [code, name] = group(state.pickerCode), available = capacity(state.mealIndex, code); sheetTitle.textContent = name; sheetSubtitle.textContent = available ? `${fmt(available)} disponible hoy` : 'No quedan porciones disponibles hoy'; const search = document.createElement('input'); search.type = 'search'; search.placeholder = 'Buscar alimento'; search.value = state.search; search.oninput = () => { state.search = search.value; renderSheet(); }; sheetContent.appendChild(search); const stars = favorites(), query = state.search.trim().toLocaleLowerCase('es-MX'), matches = (foods[code] || []).filter(([food, portion]) => !query || `${food} ${portion}`.toLocaleLowerCase('es-MX').includes(query)), favoriteFoods = matches.filter(([food]) => stars.has(`${code}|${food}`));
-    const section = (label, items) => { if (!items.length) return; const heading = document.createElement('p'); heading.className = 'sheet-section-title'; heading.textContent = label; sheetContent.appendChild(heading); const list = document.createElement('div'); list.className = 'food-list'; items.forEach(([food, portion]) => { const row = document.createElement('div'); row.className = 'food-row'; const star = document.createElement('button'); star.type = 'button'; star.className = 'favorite'; star.textContent = stars.has(`${code}|${food}`) ? '★' : '☆'; star.onclick = () => toggleFavorite(code, food); const copy = document.createElement('span'); copy.className = 'food-copy'; copy.innerHTML = `<strong>${food}</strong><small>${portion} = 1 porción</small>`; row.append(star, copy); list.appendChild(row); }); sheetContent.appendChild(list); };
-    section('Favoritos', favoriteFoods); section(favoriteFoods.length ? 'Todas las opciones' : 'Opciones', matches.filter(([food]) => !stars.has(`${code}|${food}`))); if (!matches.length) sheetContent.insertAdjacentHTML('beforeend', '<p class="empty">No encontramos ese alimento en esta lista.</p>');
+    const [code, name] = group(state.pickerCode), available = capacity(state.mealIndex, code);
+    sheetTitle.textContent = name;
+    sheetSubtitle.textContent = available ? `${fmt(available)} disponible hoy` : 'No quedan porciones disponibles hoy';
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.placeholder = 'Buscar alimento';
+    search.setAttribute('aria-label', 'Buscar alimento');
+    search.value = state.search;
+    const results = document.createElement('div');
+    results.id = 'food-results';
+    // Keep the same focused input mounted so the mobile keyboard and caret stay put.
+    search.oninput = () => { state.search = search.value; renderFoodResults(results, code); };
+    sheetContent.append(search, results);
+    renderFoodResults(results, code);
+  }
+  function renderFoodResults(results, code) {
+    results.replaceChildren();
+    const stars = favorites(), query = state.search.trim().toLocaleLowerCase('es-MX'), matches = (foods[code] || []).filter(([food, portion]) => !query || `${food} ${portion}`.toLocaleLowerCase('es-MX').includes(query)), favoriteFoods = matches.filter(([food]) => stars.has(`${code}|${food}`));
+    const section = (label, items) => { if (!items.length) return; const heading = document.createElement('p'); heading.className = 'sheet-section-title'; heading.textContent = label; results.appendChild(heading); const list = document.createElement('div'); list.className = 'food-list'; items.forEach(([food, portion]) => { const row = document.createElement('div'); row.className = 'food-row'; const star = document.createElement('button'); star.type = 'button'; star.className = 'favorite'; star.textContent = stars.has(`${code}|${food}`) ? '★' : '☆'; star.onclick = () => toggleFavorite(code, food); const copy = document.createElement('span'); copy.className = 'food-copy'; copy.innerHTML = `<strong>${food}</strong><small>${portion} = 1 porción</small>`; row.append(star, copy); list.appendChild(row); }); results.appendChild(list); };
+    section('Favoritos', favoriteFoods); section(favoriteFoods.length ? 'Todas las opciones' : 'Opciones', matches.filter(([food]) => !stars.has(`${code}|${food}`))); if (!matches.length) results.insertAdjacentHTML('beforeend', '<p class="empty">No encontramos ese alimento en esta lista.</p>');
   }
   dateInput.onchange = () => { state.date = dateInput.value || localDate(); state.mealIndex = activePlan().meals.findIndex((meal, index) => !completed(index)); if (state.mealIndex < 0) state.mealIndex = 0; render(); };
   $('#reset-button').onclick = () => { if (!confirm(`¿Reiniciar el registro de ${activePlan().label} para este día?`)) return; localStorage.removeItem(dayKey()); state.mealIndex = 0; render(); };

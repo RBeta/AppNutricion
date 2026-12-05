@@ -10,8 +10,8 @@ const app = fs.readFileSync(path.join(__dirname, '../dist/app.js'), 'utf8');
 const definitions = app.slice(app.indexOf('  const previousPlans'), app.indexOf('  const foods'));
 const calculation = app.slice(app.indexOf('  function dailyProgress'), app.indexOf('  function renderProgress'));
 const selection = app.slice(app.indexOf('  function planForDate'), app.indexOf('  function activePlan'));
-const { plans, previousPlans, dailyProgress, planForDate } = vm.runInNewContext(
-  `${definitions}\n${calculation}\n${selection}\n({ plans, previousPlans, dailyProgress, planForDate })`
+const { plans, previousPlans, dailyProgress, planForDate, weekDates, weeklyProgress } = vm.runInNewContext(
+  `${definitions}\n${calculation}\n${selection}\n({ plans, previousPlans, dailyProgress, planForDate, weekDates, weeklyProgress })`
 );
 const plain = value => JSON.parse(JSON.stringify(value));
 const amounts = plan => plan.groups.map(([code, name, portions]) => [code, ...portions]);
@@ -43,26 +43,23 @@ test('historical dates keep their previous plan; new dates select the updated pl
   assert.equal(dailyProgress(previousPlans.sarai, {}).target, 30.5);
 });
 
-test('empty and completed-but-unrecorded days get encouragement without invented compliance', () => {
+test('empty and completed-but-unrecorded days do not invent compliance', () => {
   for (const plan of Object.values(plans)) {
     for (const day of [{}, { meals: { 0: { completed: true } } }]) {
       const result = dailyProgress(plan, day);
-      assert.equal(result.motivation, 10);
       assert.equal(result.compliance, 0);
       assert.equal(result.covered, 0);
     }
   }
 });
 
-test('recording half the plan gives 50% compliance and 55% motivation; full plan gives 100%', () => {
+test('recording half the plan gives 50% compliance; full plan gives 100%', () => {
   const day = fullDay(plans.sarai);
-  assert.equal(dailyProgress(plans.sarai, day).motivation, 100);
   assert.equal(dailyProgress(plans.sarai, day).compliance, 100);
   for (const meal of Object.values(day.meals)) {
     for (const group of Object.values(meal.groups)) group.items[0].amount /= 2;
   }
   assert.equal(dailyProgress(plans.sarai, day).compliance, 50);
-  assert.equal(dailyProgress(plans.sarai, day).motivation, 55);
 });
 
 test('extra portions cannot fill another food group or exceed 100%; calculation is read-only', () => {
@@ -74,7 +71,7 @@ test('extra portions cannot fill another food group or exceed 100%; calculation 
   assert.equal(JSON.stringify(day), before);
   const full = fullDay(plans.ruben);
   full.meals[0].groups.FR.items.push({ amount: 50 });
-  assert.equal(dailyProgress(plans.ruben, full).motivation, 100);
+  assert.equal(dailyProgress(plans.ruben, full).compliance, 100);
 });
 
 test('removing a portion lowers the score and fractional historical portions still count', () => {
@@ -82,12 +79,63 @@ test('removing a portion lowers the score and fractional historical portions sti
   assert.equal(dailyProgress(previousPlans.sarai, day).covered, 30.5);
   day.meals[0].groups.LBG.items = [];
   assert.equal(dailyProgress(previousPlans.sarai, day).covered, 30);
-  assert.ok(dailyProgress(previousPlans.sarai, day).motivation < 100);
+  assert.ok(dailyProgress(previousPlans.sarai, day).compliance < 100);
 });
 
 test('100% is reserved for actual completion, including very small missing fractions', () => {
   const day = fullDay(plans.ruben);
   day.meals[0].groups.FR.items[0].amount = 0.99;
   assert.equal(dailyProgress(plans.ruben, day).compliance, 99);
-  assert.equal(dailyProgress(plans.ruben, day).motivation, 99);
+});
+
+test('calendar weeks run Monday through Sunday across month, year and leap-day boundaries', () => {
+  const expected = ['2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'];
+  for (const date of expected) assert.deepEqual(plain(weekDates(date)), expected);
+  assert.deepEqual(plain(weekDates('2027-01-01')), ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-03']);
+  assert.deepEqual(plain(weekDates('2028-02-29')), ['2028-02-28', '2028-02-29', '2028-03-01', '2028-03-02', '2028-03-03', '2028-03-04', '2028-03-05']);
+});
+
+test('an empty week starts at zero and includes all seven days, even before they have elapsed', () => {
+  const result = weeklyProgress('ruben', '2026-12-07', () => ({}));
+  assert.equal(result.covered, 0);
+  assert.equal(result.compliance, 0);
+  assert.equal(result.target, 259);
+  assert.equal('motivation' in result, false);
+});
+
+test('a complete day is one seventh of a week and persists when selecting other days in that week', () => {
+  const load = (person, date) => date === '2026-12-07' ? fullDay(plans[person]) : {};
+  for (const date of ['2026-12-07', '2026-12-10', '2026-12-13']) {
+    assert.equal(weeklyProgress('ruben', date, load).compliance, 14.3);
+  }
+  assert.equal(weeklyProgress('ruben', '2026-12-14', load).compliance, 0);
+});
+
+test('the transition week uses each day’s historical plan', () => {
+  assert.equal(weeklyProgress('ruben', '2026-12-04', () => ({})).target, 243);
+  assert.equal(weeklyProgress('sarai', '2026-12-04', () => ({})).target, 206);
+  const load = (person, date) => fullDay(planForDate(person, date));
+  assert.equal(weeklyProgress('ruben', '2026-12-04', load).compliance, 100);
+});
+
+test('weekly reads are scoped to the selected person and week, without modifying records', () => {
+  const records = { 'ruben:2026-12-07': fullDay(plans.ruben) };
+  const original = JSON.stringify(records), calls = [];
+  const load = (person, date) => { calls.push([person, date]); return records[`${person}:${date}`] || {}; };
+  assert.equal(weeklyProgress('sarai', '2026-12-08', load).compliance, 0);
+  assert.equal(calls.length, 7);
+  assert.ok(calls.every(([person, date]) => person === 'sarai' && date >= '2026-12-07' && date <= '2026-12-13'));
+  assert.equal(JSON.stringify(records), original);
+});
+
+test('weekly completion responds to additions and corrections, reserves 100%, and caps each day', () => {
+  const records = Object.fromEntries(weekDates('2026-12-07').map(date => [date, fullDay(plans.ruben)]));
+  const load = (person, date) => records[date] || {};
+  assert.equal(weeklyProgress('ruben', '2026-12-07', load).compliance, 100);
+  records['2026-12-07'].meals[0].groups.FR.items[0].amount = 0.99;
+  assert.equal(weeklyProgress('ruben', '2026-12-07', load).compliance, 99.9);
+  delete records['2026-12-13'];
+  records['2026-12-08'].meals[0].groups.FR.items.push({ amount: 1000 });
+  assert.ok(weeklyProgress('ruben', '2026-12-07', load).compliance < 86);
+  assert.equal(weeklyProgress('ruben', '2026-12-07', () => ({ meals: { 0: { groups: { FR: { items: [{ amount: 1 }] } } } } })).compliance, 2.7);
 });
